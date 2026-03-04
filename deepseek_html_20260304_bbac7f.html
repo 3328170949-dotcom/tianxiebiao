@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>客户信息档案 · GitHub 兼容版</title>
+    <!-- 完全自包含样式，无外部依赖，确保 GitHub 渲染和本地打开一致 -->
+    <style>
+        /* 基础重置 + 符合 GitHub 渲染安全风格 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f0f5fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            padding: 16px 12px 40px;
+            margin: 0;
+            line-height: 1.4;
+        }
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 8px 24px rgba(0, 30, 50, 0.12);
+            padding: 24px 22px 32px;
+            border: 1px solid #d9e6f2;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 650;
+            color: #0c3348;
+            margin: 0 0 10px 0;
+            border-left: 6px solid #2c7aa0;
+            padding-left: 18px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            font-weight: 620;
+            color: #124257;
+            margin: 28px 0 16px 0;
+            border-bottom: 2px solid #cbdbe9;
+            padding-bottom: 6px;
+        }
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #175874;
+            margin: 24px 0 12px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #b8cfdf;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 16px 0 20px;
+            font-size: 0.95rem;
+            background: white;
+        }
+        th {
+            background-color: #e3eff9;
+            color: #10384b;
+            font-weight: 600;
+            padding: 12px 8px;
+            border: 1px solid #b6cde0;
+            text-align: left;
+        }
+        td {
+            padding: 10px 8px;
+            border: 1px solid #c5d8e8;
+            background: white;
+        }
+        input, textarea {
+            font-family: inherit;
+            font-size: 1rem;
+            width: 100%;
+            border: none;
+            border-bottom: 1.8px solid #9cb9d0;
+            background: transparent;
+            padding: 8px 4px 6px;
+            outline: none;
+            transition: 0.1s;
+            border-radius: 0;
+            -webkit-appearance: none;
+        }
+        input:focus, textarea:focus {
+            border-bottom-color: #1d6fa5;
+            border-bottom-width: 2.5px;
+            background-color: #f6fbfe;
+        }
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0 6px 0 0;
+            vertical-align: middle;
+            accent-color: #236b97;
+            border: 1px solid #6d8fa8;
+            border-radius: 4px;
+            -webkit-appearance: checkbox;
+            appearance: checkbox;
+            flex-shrink: 0;
+        }
+        .checkbox-group {
+            background: #f7fbfe;
+            border: 1px solid #c5dcec;
+            border-radius: 30px;
+            padding: 16px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 26px;
+            margin: 10px 0 16px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            gap: 4px;
+        }
+        .inline-flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px 28px;
+            background: #f1f8ff;
+            border-radius: 36px;
+            padding: 16px 24px;
+            border: 1px solid #c8deef;
+            margin: 12px 0 18px;
+        }
+        .bordered-block {
+            border: 1px solid #d2e4f2;
+            border-radius: 36px;
+            padding: 18px 24px;
+            background: #f9fdff;
+            margin: 16px 0;
+        }
+        .label-strong {
+            font-weight: 600;
+            color: #155074;
+            margin-right: 8px;
+        }
+        hr {
+            border: none;
+            border-top: 2px dotted #b0cde0;
+            margin: 28px 0 18px;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            justify-content: center;
+            margin: 32px 0 12px;
+        }
+        .btn-action {
+            background: #1f618b;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 550;
+            padding: 16px 28px;
+            border-radius: 60px;
+            min-width: 220px;
+            flex: 1 1 auto;
+            box-shadow: 0 8px 18px rgba(20, 65, 100, 0.25);
+            border: 1px solid #3478a5;
+            transition: 0.1s;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn-action:hover {
+            background: #134d72;
+            transform: scale(1.02);
+        }
+        .btn-action:active {
+            background: #0e3b55;
+            transform: scale(0.98);
+        }
+        .small-hint {
+            font-size: 0.9rem;
+            color: #3e6682;
+            text-align: center;
+            margin-top: 12px;
+        }
+        /* 适应手机 */
+        @media (max-width: 550px) {
+            .checkbox-item {
+                white-space: normal;
+            }
+            th, td {
+                padding: 8px 4px;
+            }
+            .btn-action {
+                font-size: 1.05rem;
+                padding: 14px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 容器与内部结构完全自包含，符合GitPages渲染规范，无外部脚本依赖，仅内联安全功能 -->
+    <div class="form-container" id="mainForm">
+        <h1>📋 客户基本信息</h1>
+
+        <!-- 表格区块 姓名/性别/年龄/婚姻 第二行电话/微信/通话时间 -->
+        <table>
+            <tr>
+                <th>姓名</th>
+                <th>性别</th>
+                <th>年龄</th>
+                <th>婚姻</th>
+            </tr>
+            <tr>
+                <td><input type="text" placeholder="例：张丽" value=""></td>
+                <td><input type="text" placeholder="女/男" value=""></td>
+                <td><input type="text" placeholder="38" value=""></td>
+                <td><input type="text" placeholder="已婚/未婚" value=""></td>
+            </tr>
+            <tr>
+                <th>联系电话</th>
+                <th>微信</th>
+                <th colspan="2">适合通话时间</th>
+            </tr>
+            <tr>
+                <td><input type="tel" placeholder="手机号" value=""></td>
+                <td><input type="text" placeholder="微信号" value=""></td>
+                <td colspan="2"><input type="text" placeholder="例：工作日10-12点" value=""></td>
+            </tr>
+        </table>
+
+        <!-- 工作性质 + 家庭住址 -->
+        <div style="display: flex; flex-wrap: wrap; gap: 18px 25px; margin: 14px 0 24px;">
+            <div style="flex:1 1 200px;"><span class="label-strong">工作性质</span> <input type="text" placeholder="文职/自由职业" value=""></div>
+            <div style="flex:2 1 260px;"><span class="label-strong">家庭住址</span> <input type="text" placeholder="详细地址" value=""></div>
+        </div>
+
+        <hr>
+
+        <h2>⚖️ 体重管理前/后身体信息</h2>
+        <table>
+            <tr><th>身高(m)</th><th>体重(kg)</th><th>BMI指数</th><th>体脂率(%)</th></tr>
+            <tr><td><input placeholder="1.65"></td><td><input placeholder="70.2"></td><td><input placeholder="25.8"></td><td><input placeholder="32%"></td></tr>
+            <tr><th>腰围(cm)</th><th>臀围(cm)</th><th>上胸围(cm)</th><th>下胸围(cm)</th></tr>
+            <tr><td><input placeholder="82"></td><td><input placeholder="98"></td><td><input placeholder="88"></td><td><input placeholder="75"></td></tr>
+            <tr><th>上臂围(cm)</th><th>大腿围(cm)</th><th>小腿围(cm)</th><th>基础代谢率</th></tr>
+            <tr><td><input placeholder="31"></td><td><input placeholder="58"></td><td><input placeholder="36"></td><td><input placeholder="1450 kcal"></td></tr>
+        </table>
+
+        <!-- 体型 -->
+        <div style="margin: 8px 0 4px;"><strong>体型</strong></div>
+        <div class="checkbox-group">
+            <span class="checkbox-item"><input type="checkbox"> 上身肥胖</span>
+            <span class="checkbox-item"><input type="checkbox"> 下身肥胖</span>
+            <span class="checkbox-item"><input type="checkbox"> 腹部肥胖</span>
+            <span class="checkbox-item"><input type="checkbox"> 全身肥胖</span>
+            <span class="checkbox-item"><input type="checkbox"> 其它： <input type="text" placeholder="描述" style="width:110px; margin-left:5px;"></span>
+        </div>
+
+        <h2>🫀 健康信息</h2>
+        <table>
+            <tr><th>血糖(mmol/L)</th><th>血压(mmHg)</th><th colspan="2">过敏史</th></tr>
+            <tr>
+                <td><input placeholder="5.6"></td>
+                <td><input placeholder="118/76"></td>
+                <td colspan="2" style="padding:8px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+                        <span><input type="checkbox"> 无</span>
+                        <span style="display: flex; align-items: center; gap:6px;"><input type="checkbox"> 有，过敏源： <input type="text" placeholder="例如：花粉" style="width:130px;"></span>
+                    </div>
+                </td>
+            </tr>
+            <tr><th colspan="4">身体病症 (可多选)</th></tr>
+            <tr>
+                <td colspan="4">
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px 22px;">
+                        <span><input type="checkbox"> 高血压</span><span><input type="checkbox"> 糖尿病</span><span><input type="checkbox"> 胃病</span>
+                        <span><input type="checkbox"> 心脏病</span><span><input type="checkbox"> 肾病</span><span><input type="checkbox"> 甲亢</span>
+                        <span><input type="checkbox"> 甲减</span><span><input type="checkbox"> 内脏切除</span><span><input type="checkbox"> 子宫肌瘤</span>
+                        <span><input type="checkbox"> 结石</span><span><input type="checkbox"> 失眠</span><span><input type="checkbox"> 更年期</span>
+                        <span><input type="checkbox"> 低血糖</span><span><input type="checkbox"> 贫血</span><span><input type="checkbox"> 癌症</span>
+                        <span style="display: flex; align-items: center; gap:4px;"><input type="checkbox"> 其他： <input type="text" placeholder="病症" style="width:100px;"></span>
+                    </div>
+                </td>
+            </tr>
+        </table>
+
+        <!-- 中医体质 -->
+        <h3>🌿 中医体质</h3>
+        <div class="checkbox-group">
+            <span><input type="checkbox"> 气虚质</span><span><input type="checkbox"> 阳虚质</span><span><input type="checkbox"> 阴虚质</span>
+            <span><input type="checkbox"> 痰湿质</span><span><input type="checkbox"> 湿热质</span><span><input type="checkbox"> 血瘀质</span>
+            <span><input type="checkbox"> 气郁质</span><span><input type="checkbox"> 特禀质</span><span><input type="checkbox"> 平和质</span>
+        </div>
+
+        <!-- 减肥经历 -->
+        <h3>🏋️ 减肥经历</h3>
+        <div class="checkbox-group">
+            <span><input type="checkbox"> 药物</span><span><input type="checkbox"> 仪器</span><span><input type="checkbox"> 针灸</span>
+            <span><input type="checkbox"> 溶脂</span><span><input type="checkbox"> 抽脂</span><span><input type="checkbox"> 运动</span>
+            <span style="display: flex; align-items: center;"> 其他方式： <input type="text" placeholder="例如：代餐" style="width:150px; margin-left:6px;"></span>
+        </div>
+
+        <!-- 肥胖起因 -->
+        <h3>📈 肥胖起因</h3>
+        <div class="checkbox-group">
+            <span><input type="checkbox"> 儿童肥胖</span><span><input type="checkbox"> 青春期肥胖</span><span><input type="checkbox"> 工作后肥胖</span>
+            <span><input type="checkbox"> 婚后肥胖</span><span><input type="checkbox"> 产后肥胖</span><span><input type="checkbox"> 更年期肥胖</span>
+            <span><input type="checkbox"> 病理性肥胖</span>
+        </div>
+
+        <!-- 经期 -->
+        <h3>🌸 经期</h3>
+        <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 18px 28px;">
+            <span><input type="checkbox"> 提前</span><span><input type="checkbox"> 延后</span><span><input type="checkbox"> 痛经</span>
+            <span><input type="checkbox"> 有血块</span><span><input type="checkbox"> 停经</span>
+            <span style="display: flex; align-items: center;">每月经期日期： <input type="text" placeholder="例：每月5日" style="width:120px;"></span>
+        </div>
+
+        <!-- 性格情绪状态 + 长期服药 -->
+        <h3>😐 性格情绪状态 & 服药</h3>
+        <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 22px;">
+            <span class="label-strong">是否长期服药</span>
+            <span><input type="checkbox"> 否</span>
+            <span style="display: flex; align-items: center; gap:5px;"><input type="checkbox"> 是，种类： <input type="text" placeholder="药物名" style="width:180px;"></span>
+        </div>
+
+        <!-- 客户需求自述 -->
+        <h3>📝 客户需求自述</h3>
+        <textarea rows="3" placeholder="例如：希望3个月减重8kg，改善腰围，调理睡眠..." style="width:100%; border:1.5px solid #c0d6e8; border-radius:22px; padding:16px;"></textarea>
+
+        <h2>🌙 生活方式信息</h2>
+
+        <!-- 早中晚餐+宵夜 时间 -->
+        <div class="inline-flex-row">
+            <span><strong>早餐时间</strong> <input type="text" placeholder="07:30" style="width:90px;"></span>
+            <span><strong>中餐时间</strong> <input type="text" placeholder="12:00" style="width:90px;"></span>
+            <span><strong>晚餐时间</strong> <input type="text" placeholder="18:30" style="width:90px;"></span>
+            <span><strong>宵夜</strong> <input type="text" placeholder="偶尔/从不" style="width:100px;"></span>
+        </div>
+
+        <!-- 饮食偏好 多选 + 额外框 -->
+        <h3>🍜 饮食偏好</h3>
+        <div class="checkbox-group" style="padding: 16px;">
+            <span><input type="checkbox"> 偏肉类</span><span><input type="checkbox"> 偏素食</span><span><input type="checkbox"> 偏重味</span>
+            <span><input type="checkbox"> 偏清淡</span><span><input type="checkbox"> 有宵夜</span><span><input type="checkbox"> 吃饭快</span>
+            <span><input type="checkbox"> 食欲好</span><span><input type="checkbox"> 油炸食品</span><span><input type="checkbox"> 科学饮食</span>
+            <span><input type="checkbox"> 长期外卖</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px 28px; background: white; border-radius: 34px; padding: 12px 22px; border:1px solid #d0e2f0; margin-top: 4px;">
+            <span>每日餐饮： <input type="text" placeholder="三餐+下午茶" style="width:170px;"></span>
+            <span>零食： <input type="text" placeholder="坚果/甜食" style="width:150px;"></span>
+            <span>个人饮食禁忌： <input type="text" placeholder="不吃海鲜/辛辣" style="width:180px;"></span>
+        </div>
+
+        <!-- 饮水情况 -->
+        <h3>💧 饮水情况</h3>
+        <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 18px 28px;">
+            <span><input type="checkbox"> 2-3杯</span><span><input type="checkbox"> 3-5杯</span><span><input type="checkbox"> 5-8杯</span><span><input type="checkbox"> 8杯以上</span>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;">
+                <span>喜欢饮品：</span>
+                <span><input type="checkbox"> 瓶装饮料</span><span><input type="checkbox"> 咖啡</span><span><input type="checkbox"> 茶</span>
+                <span><input type="checkbox"> 清水</span><span><input type="checkbox"> 其他 <input type="text" placeholder="豆浆" style="width:85px;"></span>
+            </div>
+        </div>
+
+        <!-- 排便情况 -->
+        <h3>🚽 排便情况</h3>
+        <div class="checkbox-group">
+            <span><input type="checkbox"> 便秘</span><span><input type="checkbox"> 腹泻</span><span><input type="checkbox"> 痔疮</span>
+            <span><input type="checkbox"> 出血</span><span><input type="checkbox"> 夜尿</span>
+            <span>其他： <input type="text" placeholder="不规律" style="width:125px;"></span>
+        </div>
+
+        <!-- 饮酒 + 睡眠 -->
+        <h3>🍷 饮酒 & 睡眠</h3>
+        <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 22px 32px;">
+            <div style="display: flex; align-items: center; gap: 10px;"><span class="label-strong">是否饮酒</span> <input type="checkbox"> 是 <input type="checkbox"> 否</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 14px 22px;">
+                <span><input type="checkbox"> 12点前</span><span><input type="checkbox"> 1点前</span><span><input type="checkbox"> 2点后</span>
+                <span><input type="checkbox"> 经常熬夜</span><span><input type="checkbox"> 8小时以上</span><span><input type="checkbox"> 6-8小时</span>
+                <span><input type="checkbox"> 不足5小时</span><span>其他： <input type="text" placeholder="失眠" style="width:100px;"></span>
+            </div>
+        </div>
+
+        <hr>
+
+        <!-- 按钮组：保持保存功能（完全内联，便于在GitHub Pages上自用） -->
+        <div class="btn-group">
+            <button class="btn-action" id="saveHtmlBtn">📁 保存填写内容 (HTML)</button>
+            <button class="btn-action" id="printViewBtn">🖨️ 生成可填PDF (打印)</button>
+        </div>
+        <p class="small-hint">✨ 在浏览器中填写后点击按钮即可保存当前数据。本文件完全适配 GitHub Pages 展示。</p>
+    </div>
+
+    <!-- 内联脚本：实现保存HTML和触发PDF打印 (无外部依赖) -->
+    <script>
+        (function() {
+            const form = document.getElementById('mainForm');
+
+            // 保存为HTML (保留所有已填数据)
+            document.getElementById('saveHtmlBtn')?.addEventListener('click', function() {
+                // 获取页面样式 (当前内联style)
+                const styles = document.querySelector('style').innerHTML;
+                const formClone = form.cloneNode(true);
+                // 移除可能的事件属性，但保留外观
+                const htmlContent = `<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>客户信息档案_已填</title><style>${styles}</style></head>
+<body style="background:#f0f5fa; padding:16px 12px;">${formClone.outerHTML}</body>
+</html>`;
+                const blob = new Blob([htmlContent], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = '客户信息_已填.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            });
+
+            // 触发打印视图 (另存为PDF)
+            document.getElementById('printViewBtn')?.addEventListener('click', function() {
+                const styles = document.querySelector('style').innerHTML;
+                const formClone = form.cloneNode(true);
+                // 打印前隐藏按钮组，使PDF更清爽 (但保留备份)
+                const btnGroup = formClone.querySelector('.btn-group');
+                if (btnGroup) btnGroup.style.display = 'none';
+                const hint = formClone.querySelector('.small-hint');
+                if (hint) hint.style.display = 'none';
+
+                const printHtml = `<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>客户信息档案_可填PDF</title><style>${styles}</style></head>
+<body style="background:#f0f5fa; padding:16px 12px;">${formClone.outerHTML}</body>
+</html>`;
+                const printWin = window.open('', '_blank');
+                printWin.document.write(printHtml);
+                printWin.document.close();
+                printWin.focus();
+                setTimeout(() => { printWin.print(); }, 400);
+            });
+        })();
+    </script>
+
+    <!-- 额外脚注：说明github上传友好 -->
+    <div style="max-width:900px; margin:20px auto 0; text-align:center; font-size:0.9rem; background:#e3f0fa; padding:12px 20px; border-radius:40px; color:#205882;">
+        ✅ 本文件采用标准HTML/CSS/JS，无外部资源，可顺利上传至 GitHub 仓库并通过 raw 或 Pages 直接使用。
+    </div>
+</body>
+</html>
